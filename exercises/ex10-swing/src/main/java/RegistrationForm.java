@@ -1,4 +1,7 @@
+import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -26,19 +29,36 @@ import javax.swing.SwingUtilities;
 public class RegistrationForm {
 
   /**
-   * Builds the form panel. Change the layout here — the components you need are
-   * all present, but they are arranged in a single row rather than stacked.
+   * Builds two aligned field rows with a centred row of buttons underneath.
    *
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
+    JPanel panel = new JPanel(new BorderLayout(0, 8));
+    panel.setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 20));
+
+    JPanel fields = new JPanel(new BorderLayout(8, 0));
+    JPanel labels = new JPanel(new GridLayout(2, 1, 0, 8));
+    JPanel inputs = new JPanel(new GridLayout(2, 1, 0, 8));
+    JLabel firstNameLabel = new JLabel("First name:");
+    JTextField firstName = new JTextField(12);
+    firstNameLabel.setLabelFor(firstName);
+    labels.add(firstNameLabel);
+    inputs.add(firstName);
+    JLabel lastNameLabel = new JLabel("Last name:");
+    JTextField lastName = new JTextField(12);
+    lastNameLabel.setLabelFor(lastName);
+    labels.add(lastNameLabel);
+    inputs.add(lastName);
+    fields.add(labels, BorderLayout.LINE_START);
+    fields.add(inputs, BorderLayout.CENTER);
+
+    JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, 8, 0));
+    buttons.add(new JButton("Submit"));
+    buttons.add(new JButton("Cancel"));
+
+    panel.add(fields, BorderLayout.CENTER);
+    panel.add(buttons, BorderLayout.SOUTH);
     return panel;
   }
 
